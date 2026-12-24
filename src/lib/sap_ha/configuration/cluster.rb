@@ -402,7 +402,7 @@ module SapHA
         <% end %>
         </ul>
         "
-        ERB.new(tmpl, nil, "-").result(binding)
+        ERB.new(tmpl, trim_mode: "-").result(binding)
       end
 
     private

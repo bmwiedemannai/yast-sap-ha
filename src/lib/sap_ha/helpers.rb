@@ -71,7 +71,7 @@ module SapHA
       log.debug "--- called #{self.class}.#{__callee__}(#{basename}) ---"
       full_path = data_file_path(basename)
       if !@storage.key? basename
-        template = ERB.new(read_file(full_path), nil, "-")
+        template = ERB.new(read_file(full_path), trim_mode: "-")
         @storage[basename] = template
       end
       begin

@@ -115,4 +115,12 @@ describe SapHA::Configuration::BaseConfig do
     end
   end
 
+  describe "#html_errors" do
+    it "renders the validation errors as a list" do
+      base_config = TestConfig.new
+      allow(base_config).to receive(:validate).and_return(["first error", "second error"])
+      expect(base_config.html_errors).to match(%r{<li> first error </li>.*<li> second error </li>}m)
+    end
+  end
+
 end
